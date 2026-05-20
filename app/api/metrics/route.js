@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { NextResponse } from 'next/server';
 import { Pool } from 'pg';
 
@@ -18,6 +20,9 @@ export async function GET() {
         f.fecha, 
         t.dni, 
         t.nombre, 
+        t.cargo,
+        f.supervisor,
+        f.horario as jornada,
         c.razon_social as cliente, 
         u.unidad, 
         e.codigo as estado, 
