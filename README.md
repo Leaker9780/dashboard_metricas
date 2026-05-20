@@ -4,7 +4,7 @@ La construcción de esta solución se dividió en tres fases principales:
 Fase A: Extracción y Transformación (ETL)
 
 -Se desarrolló un script en Python (clean.py) utilizando Pandas para leer el archivo Excel original.
--Se aplicó una transformación de despivoteo (Melt) para pasar de una matriz horizontal de fechas a un formato tabular vertical.
+-Se aplicó una transformación de Melt para pasar de una matriz horizontal de fechas a un formato tabular vertical.
 -Se normalizaron los estados de asistencia: se trataron los valores nulos convirtiéndolos a 'S/R' (Sin Registro) y se agruparon los valores numéricos de horas (16, 20) bajo la  categoría 'Atipico'. El resultado se exportó a un archivo limpio en formato CSV.
 
 Fase B: Modelado y Carga a Base de Datos
