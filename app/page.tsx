@@ -58,17 +58,17 @@ export default function Dashboard() {
     const cumpleFin = fechaFin ? dFecha <= new Date(fechaFin) : true;
 
     return (filtroCliente === 'Todos' || d.cliente === filtroCliente) &&
-           (filtroUnidad === 'Todas' || d.unidad === filtroUnidad) &&
-           (filtroEstado === 'Todos' || d.estado_normalizado === filtroEstado) &&
-           (filtroSupervisor === 'Todos' || d.supervisor === filtroSupervisor) &&
-           (filtroCargo === 'Todos' || d.cargo === filtroCargo) &&
-           (filtroJornada === 'Todas' || d.jornada === filtroJornada) &&
-           cumpleInicio && cumpleFin;
+      (filtroUnidad === 'Todas' || d.unidad === filtroUnidad) &&
+      (filtroEstado === 'Todos' || d.estado_normalizado === filtroEstado) &&
+      (filtroSupervisor === 'Todos' || d.supervisor === filtroSupervisor) &&
+      (filtroCargo === 'Todos' || d.cargo === filtroCargo) &&
+      (filtroJornada === 'Todas' || d.jornada === filtroJornada) &&
+      cumpleInicio && cumpleFin;
   });
 
   const totalRegistros = datosFiltrados.length;
-  const headcountActivo = new Set(datosFiltrados.map(d => d.dni)).size; 
-  
+  const headcountActivo = new Set(datosFiltrados.map(d => d.dni)).size;
+
   const totalAsistencias = datosFiltrados.filter(d => d.estado === 'A' || d.estado_normalizado === 'A').length;
   const tasaAsistencia = totalRegistros > 0 ? ((totalAsistencias / totalRegistros) * 100).toFixed(1) : 0;
 
@@ -96,11 +96,11 @@ export default function Dashboard() {
     Faltas: registrosFaltas.filter(d => d.unidad === unidad).length
   })).sort((a, b) => b.Faltas - a.Faltas).slice(0, 10);
 
- 
+
   // Nueva Función de Descarga a Excel (.xlsx)
   const descargarExcel = () => {
     if (datosFiltrados.length === 0) return alert('No hay datos para exportar');
-  
+
     const datosOrdenados = datosFiltrados.map(d => ({
       "Fecha de Marcación": formatearFecha(d.fecha),
       "DNI": d.dni,
@@ -114,29 +114,29 @@ export default function Dashboard() {
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(datosOrdenados);
-    
+
     const colWidths = [
-      { wch: 15 }, 
-      { wch: 12 }, 
-      { wch: 35 }, 
-      { wch: 20 }, 
-      { wch: 25 }, 
-      { wch: 25 }, 
-      { wch: 25 }, 
-      { wch: 15 }, 
-      { wch: 15 }  
+      { wch: 15 },
+      { wch: 12 },
+      { wch: 35 },
+      { wch: 20 },
+      { wch: 25 },
+      { wch: 25 },
+      { wch: 25 },
+      { wch: 15 },
+      { wch: 15 }
     ];
     worksheet['!cols'] = colWidths;
 
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Data Limpia");
-    
+
     XLSX.writeFile(workbook, `Reporte_Asistencia_${new Date().toISOString().split('T')[0]}.xlsx`);
   };
 
   return (
     <div className="p-8 bg-gray-100 min-h-screen font-sans text-gray-800">
-      
+
       {/* Header y Botones */}
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-extrabold text-blue-900">Panel de Asistencia y Métricas</h1>
